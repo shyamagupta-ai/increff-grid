@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Increff Grid – Dark Store Fulfilment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root{
+      --inc-orange:#F58220;
+      --inc-navy:#1F4F7B;
+      --inc-ink:#0F172A;
+      --inc-sky:#EAF4FF;
+      --inc-warm:#FFF3E8;
+      --radius:20px;
+    }
+    html,body{font-family:"Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--inc-ink);}
+    .nav-link{font-weight:600}
+    .brand-gradient{background:linear-gradient(135deg,var(--inc-orange),var(--inc-navy));}
+    .btn-inc{background:var(--inc-orange); color:#fff; border:none}
+    .btn-inc:hover{background:#db6f12; color:#fff}
+    .chip{display:inline-flex; gap:.5rem; align-items:center; padding:.5rem .75rem; border-radius:999px; background:#fff; border:1px solid #e9ecef}
+    .card{border:none; border-radius:var(--radius); box-shadow:0 6px 24px rgba(16,24,40,.08)}
+    .section{padding:80px 0}
+    .kpi{font-weight:800; font-size:clamp(1.75rem,3vw,2.75rem)}
+    .hero{
+      background: radial-gradient(1200px 500px at 80% -10%, var(--inc-warm), transparent),
+                  radial-gradient(1000px 500px at -10% 20%, var(--inc-sky), transparent);
+    }
+    .badge-inc{background:rgba(245,130,32,.12); color:var(--inc-orange); border:1px solid rgba(245,130,32,.35)}
+    .timeline{position:relative; padding-left:1.5rem}
+    .timeline::before{content:""; position:absolute; left:.5rem; top:0; bottom:0; width:2px; background:linear-gradient(var(--inc-orange), var(--inc-navy))}
+    .timeline-step{position:relative; margin-bottom:1.25rem}
+    .timeline-step::before{content:""; position:absolute; left:-1rem; top:.25rem; width:.75rem; height:.75rem; border-radius:50%; background:var(--inc-orange); box-shadow:0 0 0 3px #fff}
+    .logo-wrap{height:40px; display:flex; align-items:center}
+    .logo-wrap img{max-height:40px}
+    .bg-grid{background-image: linear-gradient(transparent 95%, rgba(31,79,123,.12) 95%), linear-gradient(90deg, transparent 95%, rgba(31,79,123,.12) 95%); background-size: 36px 36px}
+    .table thead th{background:#f8fafc}
+    .cta{background:linear-gradient(135deg, var(--inc-navy), #0c2f54)}
+    .cta .btn{background:#fff; color:var(--inc-navy); border:none}
+    .cta .btn:hover{opacity:.9}
+    .shadow-soft{box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    .icon-pill{width:42px;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(31,79,123,.08);color:var(--inc-navy)}
+    .map-placeholder{background:conic-gradient(from 180deg at 60% 40%, rgba(245,130,32,.15), rgba(31,79,123,.15)); filter:saturate(1.2);}
+    .footer-min{padding:24px 0; font-size:.95rem}
+    .link-muted{color:#e2e8f0}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+    <div class="container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <span class="logo-wrap">
+          <img src="data:image/png;base64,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" alt="Increff">
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#vision">Vision</a></li>
+          <li class="nav-item"><a class="nav-link" href="#solution">Solution</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stack">Tech Suite</a></li>
+          <li class="nav-item"><a class="nav-link" href="#flow">Ops Flow</a></li>
+          <li class="nav-item"><a class="nav-link" href="#differentiators">Why Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#commercials">Commercials</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-inc" href="https://www.increff.com" target="_blank" rel="noopener">Request a Demo</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="chip shadow-soft"><i class="bi bi-badge-ad"></i><span>Fashion-first fulfilment</span></span>
+          <h1 class="display-5 fw-bold mt-3">Increff Grid</h1>
+          <p class="lead">Revolutionizing dark store fulfilment with localized, tech-powered operations for fashion & lifestyle brands.</p>
+          <div class="d-flex gap-2">
+            <a href="#solution" class="btn btn-inc btn-lg">Explore the Solution</a>
+            <a href="#vision" class="btn btn-outline-secondary btn-lg">Why now?</a>
+          </div>
+          <div class="d-flex gap-4 mt-4">
+            <div>
+              <div class="kpi">2–24h</div>
+              <div class="text-secondary">Delivery promise</div>
+            </div>
+            <div>
+              <div class="kpi">30–40</div>
+              <div class="text-secondary">Dark stores / brand</div>
+            </div>
+            <div>
+              <div class="kpi">3 Lakh</div>
+              <div class="text-secondary">Units / store</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="p-4 bg-white bg-grid rounded-4 shadow-soft">
+            <div class="brand-gradient rounded-4 ratio ratio-16x9 d-flex align-items-center justify-content-center text-white">
+              <div class="text-center px-4">
+                <div class="mb-2"><span class="icon-pill"><i class="bi bi-diagram-3"></i></span></div>
+                <h3 class="fw-bold mb-1">Single View of Inventory</h3>
+                <p class="mb-0">Intelligent order routing across dark stores, marketplaces, brand.com, and offline.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VISION / CHALLENGES -->
+  <section id="vision" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body p-4">
+              <span class="badge badge-inc mb-3">The Vision</span>
+              <h2 class="fw-bold">Localized fulfilment for modern fashion commerce</h2>
+              <p class="mb-0">Centralized warehouses alone can’t meet next/same‑day expectations. Increff Grid proposes a distributed network of tech‑powered dark stores across top consumption cities—starting in Bangalore (Electronic City & Marathahalli) and replicable across India.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body p-4">
+              <span class="badge badge-inc mb-3">Key Challenges</span>
+              <div class="row g-3">
+                <div class="col-12 d-flex gap-3"><span class="icon-pill"><i class="bi bi-truck"></i></span><p class="mb-0">High expectations for 2–24h delivery windows</p></div>
+                <div class="col-12 d-flex gap-3"><span class="icon-pill"><i class="bi bi-layers"></i></span><p class="mb-0">Fashion inventory has low depth & high variability vs. FMCG</p></div>
+                <div class="col-12 d-flex gap-3"><span class="icon-pill"><i class="bi bi-diagram-2"></i></span><p class="mb-0">Complex multi‑3PL contracts and limited inventory visibility</p></div>
+                <div class="col-12 d-flex gap-3"><span class="icon-pill"><i class="bi bi-arrow-repeat"></i></span><p class="mb-0">Inefficient replenishment → stockouts & missed sales</p></div>
+                <div class="col-12 d-flex gap-3"><span class="icon-pill"><i class="bi bi-building"></i></span><p class="mb-0">Centralized warehousing slows responsiveness</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section id="solution" class="section bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-inc mb-2">Proposed Solution</span>
+        <h2 class="fw-bold">Increff Grid – Three Pillars</h2>
+        <p class="text-secondary">Distributed dark stores, a unified tech suite, and partner‑operated infrastructure working as one.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="icon-pill"><i class="bi bi-geo-alt"></i></span>
+                <span class="badge text-bg-warning">Pillar 1</span>
+              </div>
+              <h5 class="fw-bold">Distributed Dark Stores</h5>
+              <p class="text-secondary">30–40 dark stores per brand (~10,000 sq. ft., ~3 lakh units each) serving marketplaces, brand.com, and offline replenishment with high delivery density.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="icon-pill"><i class="bi bi-cpu"></i></span>
+                <span class="badge text-bg-warning">Pillar 2</span>
+              </div>
+              <h5 class="fw-bold">End‑to‑End Technology Suite</h5>
+              <p class="text-secondary">Merchandising, WMS, OMS, and last‑mile integrations (Shipsy/Locus) maintain a single inventory view and intelligent order routing.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="icon-pill"><i class="bi bi-people"></i></span>
+                <span class="badge text-bg-warning">Pillar 3</span>
+              </div>
+              <h5 class="fw-bold">Partner‑Operated Infra</h5>
+              <p class="text-secondary">Leverage local 3PLs for store ops & delivery, scaling with 20–50 partners for agility and unified accountability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH SUITE -->
+  <section id="stack" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+          <h2 class="fw-bold">The Increff Tech Suite</h2>
+          <p class="text-secondary">Purpose‑built for fashion’s complexity with style‑level intelligence and plug‑and‑play integrations.</p>
+          <ul class="list-unstyled">
+            <li class="d-flex gap-3 mb-3"><span class="icon-pill"><i class="bi bi-graph-up"></i></span><div><strong>Merchandising Software</strong><div class="text-secondary">Decides what inventory goes where based on sales velocity & region.</div></div></li>
+            <li class="d-flex gap-3 mb-3"><span class="icon-pill"><i class="bi bi-box-seam"></i></span><div><strong>WMS</strong><div class="text-secondary">Runs dark‑store operations with accuracy, speed, and low human touch.</div></div></li>
+            <li class="d-flex gap-3 mb-3"><span class="icon-pill"><i class="bi bi-diagram-3"></i></span><div><strong>OMS</strong><div class="text-secondary">Unifies marketplaces, brand.com, and stores with single‑inventory view.</div></div></li>
+            <li class="d-flex gap-3"><span class="icon-pill"><i class="bi bi-signpost"></i></span><div><strong>Last‑Mile</strong><div class="text-secondary">Integrated via partners like Shipsy and Locus for reliable execution.</div></div></li>
+          </ul>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body p-4">
+                  <h6 class="text-uppercase text-secondary">Inventory View</h6>
+                  <h5 class="fw-bold">One source of truth</h5>
+                  <p class="mb-0 text-secondary">Live ATP across all nodes, channels, and partners for precise promise‑to‑deliver.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body p-4">
+                  <h6 class="text-uppercase text-secondary">Order Routing</h6>
+                  <h5 class="fw-bold">Smart & proximity‑aware</h5>
+                  <p class="mb-0 text-secondary">Ships from optimal node to reduce cost and improve SLAs.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body p-4">
+                  <h6 class="text-uppercase text-secondary">Replenishment</h6>
+                  <h5 class="fw-bold">Auto triggers</h5>
+                  <p class="mb-0 text-secondary">Mother warehouse refills dark stores just‑in‑time based on demand.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body p-4">
+                  <h6 class="text-uppercase text-secondary">Ecosystem</h6>
+                  <h5 class="fw-bold">Proven at scale</h5>
+                  <p class="mb-0 text-secondary">Trusted by leading fashion & lifestyle brands across India.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERATIONAL FLOW -->
+  <section id="flow" class="section bg-light">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h2 class="fw-bold">Operational Flow</h2>
+          <div class="timeline mt-4">
+            <div class="timeline-step"><h6 class="fw-bold mb-1">1. Inventory Allocation</h6><div class="text-secondary">Merchandising decides distribution across dark stores by region/velocity.</div></div>
+            <div class="timeline-step"><h6 class="fw-bold mb-1">2. Order Fulfilment</h6><div class="text-secondary">OMS routes marketplace & D2C orders to the optimal node.</div></div>
+            <div class="timeline-step"><h6 class="fw-bold mb-1">3. Delivery Execution</h6><div class="text-secondary">Last‑mile via Shipsy/Locus or 3PL partners meets SLA.</div></div>
+            <div class="timeline-step"><h6 class="fw-bold mb-1">4. Replenishment</h6><div class="text-secondary">Demand triggers auto‑replenish from mother warehouse.</div></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center justify-content-between">
+                <h5 class="fw-bold mb-0">Launch Footprint – Phase 1</h5>
+                <span class="badge text-bg-light border"><i class="bi bi-geo"></i> Bangalore</span>
+              </div>
+              <div class="ratio ratio-16x9 rounded-4 mt-3 map-placeholder"></div>
+              <ul class="mt-3 mb-0 text-secondary">
+                <li>Electronic City – Dark Store</li>
+                <li>Marathahalli – Dark Store</li>
+                <li>Replicable model across top 20 cities</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section id="differentiators" class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-inc mb-2">Why Increff Grid</span>
+        <h2 class="fw-bold">Differentiators that matter</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body p-4 text-center"><div class="icon-pill mx-auto mb-3"><i class="bi bi-plug"></i></div><h6 class="fw-bold">Fully Integrated</h6><p class="text-secondary mb-0">One partner for tech + logistics. No multi‑vendor maze.</p></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body p-4 text-center"><div class="icon-pill mx-auto mb-3"><i class="bi bi-award"></i></div><h6 class="fw-bold">Proven Ecosystem</h6><p class="text-secondary mb-0">Deployed with leading fashion & lifestyle brands.</p></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body p-4 text-center"><div class="icon-pill mx-auto mb-3"><i class="bi bi-sliders"></i></div><h6 class="fw-bold">Fashion‑First</h6><p class="text-secondary mb-0">Built for style‑level dynamics—not FMCG assumptions.</p></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body p-4 text-center"><div class="icon-pill mx-auto mb-3"><i class="bi bi-arrow-repeat"></i></div><h6 class="fw-bold">Scalable & Modular</h6><p class="text-secondary mb-0">Replicable store setup; marketplace, brand.com & offline.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMERCIALS -->
+  <section id="commercials" class="section bg-light">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <h2 class="fw-bold">Commercial Model</h2>
+          <p class="text-secondary">Transparent, activity‑based pricing designed for scale.</p>
+          <div class="table-responsive rounded-4 shadow-soft">
+            <table class="table mb-0 align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Pricing Basis</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Storage</td>
+                  <td>Per unit / day</td>
+                  <td>Dark store inventory holding</td>
+                </tr>
+                <tr>
+                  <td>Pick, Pack, Ship</td>
+                  <td>Per activity</td>
+                  <td>Includes packing material (optional)</td>
+                </tr>
+                <tr>
+                  <td>Returns Processing</td>
+                  <td>Per activity</td>
+                  <td>QC, put‑back to stock</td>
+                </tr>
+                <tr>
+                  <td>Optional Add‑ons</td>
+                  <td>Per case / service</td>
+                  <td>SPF claim management, video‑validated delivery, RPC services</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Engagement Model</h5>
+              <ul class="text-secondary mb-0">
+                <li>Single partner (Increff) for tech + operations</li>
+                <li>Local 3PLs operate stores & deliveries with unified SLAs</li>
+                <li>Modular onboarding: start with a city, scale to 20+</li>
+                <li>Usage‑linked commercials with clear dashboards</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta text-white">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2 class="fw-bold">Ready to pilot Increff Grid?</h2>
+          <p class="mb-0 opacity-75">Let’s map your first two dark stores and align SLAs for 2–24h delivery.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a class="btn btn-lg shadow-soft" href="https://www.increff.com" target="_blank" rel="noopener"><i class="bi bi-calendar-event"></i> Request a Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-min bg-dark text-white-50">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>© <span id="year"></span> Increff. All rights reserved.</div>
+      <div class="d-flex gap-3">
+        <a class="link-muted text-decoration-none" href="https://www.increff.com" target="_blank" rel="noopener">increff.com</a>
+        <span class="text-secondary">•</span>
+        <a class="link-muted text-decoration-none" href="#home">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{const id=a.getAttribute('href').slice(1); const el=document.getElementById(id); if(el){e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'});}})
+    });
+  </script>
+</body>
+</html>
